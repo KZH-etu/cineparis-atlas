@@ -10,3 +10,4 @@ prophet>=1.1.6
 statsmodels>=0.14
 folium>=0.16
 jupyter
+kaleido>=1.0
