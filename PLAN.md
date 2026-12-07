@@ -1,0 +1,115 @@
+# Plan & suivi — CinéParis Atlas
+
+> Projet final *Programming for Data Science* (H. Alatrista-Salas) — ESILV A4 S1
+> Fenêtre de travail : **lundi 7 déc. → mardi 8 déc. 2026**
+> Suivi en temps réel : onglet **Issues** et **Milestones** du repo GitHub (barre de progression par jour).
+> Ce fichier donne la vue d'ensemble ; cochez les cases ici **et** fermez l'issue correspondante.
+
+---
+
+## 1. Résumé du projet
+
+| | |
+|---|---|
+| **Dataset** | [Lieux de tournage à Paris](https://opendata.paris.fr/explore/dataset/lieux-de-tournage-a-paris/) — Open Data Paris |
+| **Taille** | 15 852 lieux · 2 293 productions · 2016 → 2025 |
+| **Dimension temporelle** | `date_debut`, `date_fin`, `annee_tournage` |
+| **Dimension spatiale** | `geo_point_2d` (lat/lon), `ardt_lieu` (arrondissement) |
+| **Dimension analytique** | `type_tournage` (long métrage, série TV, série web, téléfilm), `nom_tournage`, `nom_realisateur`, `nom_producteur`, durée |
+| **Dataset externe (bonus)** | Monuments historiques (base Mérimée, data.culture.gouv.fr) ou population INSEE par arrondissement |
+| **Question directrice** | *Où, quand et comment Paris est-elle filmée — et que nous réserve l'avenir ?* |
+
+## 2. Correspondance barème → livrable
+
+| Barème | Pts | Ce qu'on livre | Technique du cours |
+|---|---|---|---|
+| T1 Exploration | 2 | `load_data`, `describe_dataset`, `clean_data` + markdown descriptif | Phenomenon, StructuDM (pandas) |
+| Q1 Groupement | 1 | Arrondissement le plus filmé, durée moyenne par type, top producteurs | `groupby` / agrégations |
+| Q2 Pattern mining | 2 | Apriori : 1 production = 1 panier d'arrondissements → règles d'association (support, confiance, lift) | Learning4data (Apriori), SPM (PrefixSpan en option) |
+| Q3 Temporel | 2 | Série mensuelle de tournages → prévision Prophet 12 mois (creux Covid = changepoint) | Visu_Temporal (resample, rolling, Prophet) |
+| Q4 Spatial | 2 | DBSCAN (haversine) sur les lieux → « spots » du cinéma + carte | Visu_Dynamics (DBSCAN, choroplèthe) |
+| Dashboard | 2 | App Dash : noms des membres + nom du dataset + 4 onglets ; export HTML/PDF | Dash / Plotly |
+| GitHub | 1 | Repo public + README informatif | — |
+| Oral + démo | 8 | Slides PDF 5 min + démo notebook par un membre tiré au sort | — |
+| Bonus | +1 | Croisement avec un dataset externe | — |
+
+### Pénalités à éviter (checklist finale)
+- [ ] (-2) Code organisé en **fonctions** + repo GitHub avec **README informatif**
+- [ ] (-2) **Chaque** fonction a son en-tête `# Function / # Input / # Output` + lignes clés commentées
+- [ ] (-2) Preuve que le **dashboard fonctionne** (HTML ou PDF exporté)
+- [ ] (-2) **Chaque indicateur** expliqué en markdown (calcul, signification, interprétation)
+- [ ] (-8) **Tous les membres présents** et capables de faire la démo
+- [ ] Toute suppression de colonne / ligne justifiée (commentaire ou markdown)
+
+---
+
+## 3. Planning
+
+**Règle d'or :** dès que T1 (nettoyage) est terminé, Q1 → Q4 avancent **en parallèle**, une personne par requête.
+Chacun code dans `notebooks/drafts/<prenom>.ipynb` en partant du `df_clean` commun, puis l'intégrateur fusionne
+les fonctions dans le notebook final le jour 2 au matin (fusionner des `.ipynb` dans git est pénible : on évite).
+
+### Jour 1 — lundi 7 déc. : données & requêtes
+
+| # | Tâche | Durée | Responsable | Statut |
+|---|---|---|---|---|
+| 1 | Envoyer le dataset au prof pour **validation** (plan B : DansMaRue Paris) | 15 min | Leader | ☐ |
+| 2 | Environnement (`requirements.txt`), squelette du notebook (en-tête équipe, imports, `main`) | 45 min | Intégrateur | ☐ |
+| 3 | **T1** : chargement, `info/dtypes/shape/NaN/ranges`, nettoyage, markdown descriptif | 1 h 30 | Membre A | ☐ |
+| 4 | **Q1** : requêtes de groupement + graphiques | 1 h | Membre B | ☐ |
+| 5 | **Q2** : Apriori (mlxtend) sur paniers d'arrondissements + règles + visu | 2 h | Membre C | ☐ |
+| 6 | **Q3** : série mensuelle, tendance/saisonnalité, Prophet + visu | 2 h | Membre D | ☐ |
+| 7 | **Q4** : DBSCAN haversine, choix ε/minPts, carte des clusters | 2 h | Membre E | ☐ |
+| — | **Fin de journée** : chaque requête produit au moins 1 figure, push sur GitHub | — | Tous | ☐ |
+
+### Jour 2 — mardi 8 déc. : dashboard, livrables & oral
+
+| # | Tâche | Durée | Responsable | Statut |
+|---|---|---|---|---|
+| 8 | **Bonus** : dataset externe (monuments ↔ clusters DBSCAN) | 1 h 30 | Membre E | ☐ |
+| 9 | **Dashboard Dash** (membres + dataset + 4 onglets) + export HTML/PDF | 2 h | Membre B | ☐ |
+| 10 | Intégration : toutes les fonctions dans le notebook final, appelées depuis `main`, *Restart & Run All* OK | 1 h 30 | Intégrateur | ☐ |
+| 11 | Checklist anti-pénalités (en-têtes de fonctions, markdowns indicateurs, README) | 45 min | Membre A | ☐ |
+| 12 | **Slides PDF** (5 min) : contexte, dataset, 4 requêtes, dashboard, conclusion | 2 h | Membre F / Leader | ☐ |
+| 13 | **Répétition** : chaque membre fait la démo une fois + préparation Q&A | 1 h | Tous | ☐ |
+| 14 | Dépôt DVLC : `NomLeader_notebook.ipynb`, `NomLeader_slides.pdf`, `NomLeader_dashboard.pdf/html` | 15 min | Leader | ☐ |
+
+> Avec 3 membres : A = T1 + Q1 + checklist, C = Q2 + Q3, E = Q4 + bonus ; dashboard et slides se répartissent le jour 2.
+
+---
+
+## 4. Détail technique par requête
+
+**T1 — Exploration & nettoyage**
+- `load_data(path)` → DataFrame (séparateur `;`)
+- `describe_dataset(df)` → nb lignes/colonnes, dtypes, NaN par colonne, min/max par variable
+- `clean_data(df)` : parser les dates ; `duree_jours = date_fin - date_debut + 1` ; extraire lat/lon de `geo_point_2d` ;
+  supprimer `geo_shape` et `coord_x/coord_y` (redondants, **à justifier**) ; filtrer les points hors de Paris ;
+  normaliser `ardt_lieu` ; traiter les doublons.
+
+**Q1 — Groupement** : nombre de tournages par arrondissement (max), durée moyenne par type, top 10 producteurs/réalisateurs.
+
+**Q2 — Pattern mining**
+- Transactions : pour chaque `nom_tournage`, l'ensemble des arrondissements utilisés (variante : items = arrondissement + type).
+- `mlxtend.frequent_patterns.apriori` → itemsets fréquents → `association_rules` (support, confiance, lift).
+- Visu : top règles (barres) ou graphe des règles. Option : PrefixSpan sur la séquence chronologique des arrondissements.
+
+**Q3 — Temporel**
+- `resample('MS').size()` sur `date_debut` → série mensuelle ; moyenne mobile (`rolling`) ; décomposition tendance/saison.
+- Prophet sur 2016–2024 → comparer à 2025 (validation), puis prévoir 12 mois. Fallback si Prophet ne s'installe pas : `statsmodels` (SARIMAX / Holt-Winters).
+
+**Q4 — Spatial**
+- `DBSCAN(metric='haversine')` sur `radians(lat, lon)`, ε ≈ 150–300 m (`eps = mètres / 6 371 000`), `minPts` ≈ 20–50.
+- Indicateurs : nombre de clusters, % de bruit, taille et centroïde de chaque cluster.
+- Carte Plotly `scatter_mapbox` / Folium ; option : choroplèthe par arrondissement.
+
+**Bonus** : distance de chaque centroïde de cluster au monument historique le plus proche → « les hotspots du cinéma sont-ils touristiques ? »
+
+---
+
+## 5. Journal de bord
+
+| Date | Fait | Bloquants / décisions |
+|---|---|---|
+| 07/12 | Lecture du sujet et des cours, choix du dataset et du nom, création du repo, plan | Dataset en attente de validation par le prof |
+| | | |
