@@ -53,26 +53,26 @@ les fonctions dans le notebook final le jour 2 au matin (fusionner des `.ipynb` 
 
 | # | Tâche | Durée | Responsable | Statut |
 |---|---|---|---|---|
-| 1 | Envoyer le dataset au prof pour **validation** (plan B : DansMaRue Paris) | 15 min | Leader | ☐ |
-| 2 | Environnement (`requirements.txt`), squelette du notebook (en-tête équipe, imports, `main`) | 45 min | Intégrateur | ☐ |
-| 3 | **T1** : chargement, `info/dtypes/shape/NaN/ranges`, nettoyage, markdown descriptif | 1 h 30 | Membre A | ☐ |
-| 4 | **Q1** : requêtes de groupement + graphiques | 1 h | Membre B | ☐ |
-| 5 | **Q2** : Apriori (mlxtend) sur paniers d'arrondissements + règles + visu | 2 h | Membre C | ☐ |
-| 6 | **Q3** : série mensuelle, tendance/saisonnalité, Prophet + visu | 2 h | Membre D | ☐ |
-| 7 | **Q4** : DBSCAN haversine, choix ε/minPts, carte des clusters | 2 h | Membre E | ☐ |
+| [#1](../../issues/1) | Envoyer le dataset au prof pour **validation** (plan B : DansMaRue Paris) | 15 min | Leader | ☐ |
+| [#2](../../issues/2) | Environnement (`requirements.txt`), squelette du notebook (en-tête équipe, imports, `main`) | 45 min | Intégrateur | ☐ |
+| [#3](../../issues/3) | **T1** : chargement, `info/dtypes/shape/NaN/ranges`, nettoyage, markdown descriptif | 1 h 30 | Membre A | ☐ |
+| [#4](../../issues/4) | **Q1** : requêtes de groupement + graphiques | 1 h | Membre B | ☐ |
+| [#5](../../issues/5) | **Q2** : Apriori (mlxtend) sur paniers d'arrondissements + règles + visu | 2 h | Membre C | ☐ |
+| [#6](../../issues/6) | **Q3** : série mensuelle, tendance/saisonnalité, Prophet + visu | 2 h | Membre D | ☐ |
+| [#7](../../issues/7) | **Q4** : DBSCAN haversine, choix ε/minPts, carte des clusters | 2 h | Membre E | ☐ |
 | — | **Fin de journée** : chaque requête produit au moins 1 figure, push sur GitHub | — | Tous | ☐ |
 
 ### Jour 2 — mardi 8 déc. : dashboard, livrables & oral
 
 | # | Tâche | Durée | Responsable | Statut |
 |---|---|---|---|---|
-| 8 | **Bonus** : dataset externe (monuments ↔ clusters DBSCAN) | 1 h 30 | Membre E | ☐ |
-| 9 | **Dashboard Dash** (membres + dataset + 4 onglets) + export HTML/PDF | 2 h | Membre B | ☐ |
-| 10 | Intégration : toutes les fonctions dans le notebook final, appelées depuis `main`, *Restart & Run All* OK | 1 h 30 | Intégrateur | ☐ |
-| 11 | Checklist anti-pénalités (en-têtes de fonctions, markdowns indicateurs, README) | 45 min | Membre A | ☐ |
-| 12 | **Slides PDF** (5 min) : contexte, dataset, 4 requêtes, dashboard, conclusion | 2 h | Membre F / Leader | ☐ |
-| 13 | **Répétition** : chaque membre fait la démo une fois + préparation Q&A | 1 h | Tous | ☐ |
-| 14 | Dépôt DVLC : `NomLeader_notebook.ipynb`, `NomLeader_slides.pdf`, `NomLeader_dashboard.pdf/html` | 15 min | Leader | ☐ |
+| [#8](../../issues/8) | **Bonus** : dataset externe (monuments ↔ clusters DBSCAN) | 1 h 30 | Membre E | ☐ |
+| [#9](../../issues/9) | **Dashboard Dash** (membres + dataset + 4 onglets) + export HTML/PDF | 2 h | Membre B | ☐ |
+| [#10](../../issues/10) | Intégration : toutes les fonctions dans le notebook final, appelées depuis `main`, *Restart & Run All* OK | 1 h 30 | Intégrateur | ☐ |
+| [#11](../../issues/11) | Checklist anti-pénalités (en-têtes de fonctions, markdowns indicateurs, README) | 45 min | Membre A | ☐ |
+| [#12](../../issues/12) | **Slides PDF** (5 min) : contexte, dataset, 4 requêtes, dashboard, conclusion | 2 h | Membre F / Leader | ☐ |
+| [#13](../../issues/13) | **Répétition** : chaque membre fait la démo une fois + préparation Q&A | 1 h | Tous | ☐ |
+| [#14](../../issues/14) | Dépôt DVLC : `NomLeader_notebook.ipynb`, `NomLeader_slides.pdf`, `NomLeader_dashboard.pdf/html` | 15 min | Leader | ☐ |
 
 > Avec 3 membres : A = T1 + Q1 + checklist, C = Q2 + Q3, E = Q4 + bonus ; dashboard et slides se répartissent le jour 2.
 
