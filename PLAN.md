@@ -112,4 +112,5 @@ les fonctions dans le notebook final le jour 2 au matin (fusionner des `.ipynb` 
 | Date | Fait | Bloquants / décisions |
 |---|---|---|
 | 07/12 | Lecture du sujet et des cours, choix du dataset et du nom, création du repo, plan | Dataset en attente de validation par le prof |
+| 07/12 | #2 environnement OK (Prophet 1.5 s'installe sous Python 3.13, pas besoin de fallback) ; #3 exploration + nettoyage : 15 852 → 15 059 lignes (762 doublons, 8 dates inversées, 23 hors Paris), `data/processed/tournages_clean.csv` partagé | `coord_x/coord_y` mélangent WGS84 et Lambert-93 → on utilise `geo_point_2d`. Notebook en anglais (cours en anglais). Nom provisoire `CineParisAtlas_notebook.ipynb` en attendant le choix du leader |
 | | | |

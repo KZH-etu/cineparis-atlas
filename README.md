@@ -11,9 +11,9 @@ présentés dans un tableau de bord interactif.
 
 | Membre | Rôle |
 |---|---|
-| Prénom NOM (leader) | à compléter |
-| Prénom NOM | à compléter |
-| Prénom NOM | à compléter |
+| Jason ZOH | à compléter |
+| Yohan ALLOUCHE | à compléter |
+| *3e membre* | à compléter |
 
 ## Dataset
 
@@ -39,6 +39,7 @@ présentés dans un tableau de bord interactif.
 cineparis-atlas/
 ├── data/
 │   ├── raw/          # données brutes (Open Data Paris)
+│   ├── processed/    # données nettoyées (générées par le notebook)
 │   └── external/     # dataset externe (bonus)
 ├── notebooks/        # notebook final (NomLeader_notebook.ipynb) + brouillons
 ├── dashboard/        # application Dash
