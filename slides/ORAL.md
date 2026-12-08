@@ -40,8 +40,8 @@ Total ≈ 4 min 50. Chronométrez une répétition complète : si vous dépassez
 5. Fin du notebook : le bloc `main` affiche `Dash app running on http://127.0.0.1:8050/`. Ouvrir l'adresse.
    Démo en direct dans l'onglet **Q4** : passer ε de 100 à 300 m, montrer qu'un cluster géant avale presque tout Paris
    (12 584 lieux), puis revenir à 100 m. C'est la meilleure justification du paramètre.
-6. **Plan B** si quelque chose plante : ouvrir `dashboard/ZOH_dashboard.html` (copie interactive sans Python) ou
-   `dashboard/ZOH_dashboard.pdf`.
+6. **Plan B** si quelque chose plante : ouvrir `dashboard/ZOH_dashboard.html` (fonctionne sans Python ni internet ; les
+   cartes y sont des images) ou `dashboard/ZOH_dashboard.pdf`.
 
 ## 3. Questions probables et réponses
 
@@ -54,6 +54,9 @@ Total ≈ 4 min 50. Chronométrez une répétition complète : si vous dépassez
   production, même adresse, mêmes dates). Les garder compterait deux fois le même lieu.
 - **Pourquoi enlever les accents des noms ?** Un même producteur était écrit avec et sans accent, ce qui créait de faux
   doublons dans les classements. Normalisation Unicode NFKD et passage en majuscules.
+- **Pourquoi s'arrêter à 2025 alors qu'on est en 2026 ?** La Ville de Paris ne publie pas les lieux de tournage de
+  l'année en cours (c'est écrit dans la description du dataset sur Open Data Paris). 2025 est donc la dernière année
+  complète disponible, et c'est justement pour ça que Q3 prévoit 2026.
 - **Et le code postal 75116 ?** C'est la partie nord du 16e : on le remplace par 16.
 
 ### Q1 — Groupement

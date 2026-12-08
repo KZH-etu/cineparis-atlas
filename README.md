@@ -23,6 +23,8 @@ présentés dans un tableau de bord interactif.
 - **Temporel :** dates de début et de fin de tournage
 - **Spatial :** coordonnées GPS et arrondissement de chaque lieu
 - **Analytique :** type de tournage, titre, réalisateur, producteur
+- **Période :** 2016–2025. La Ville ne publie pas les lieux de l'année en cours : en 2026, la dernière année
+  complète disponible est 2025, d'où la prévision de 2026 en Q3.
 
 ## Analyses
 
@@ -83,7 +85,7 @@ Astuce démo : `http://127.0.0.1:8050/#q4` ouvre directement un onglet (`overvie
 | `notebooks/ZOH_notebook.ipynb` | Notebook complet, exécuté (fonctions + bloc `main` qui lance le dashboard) |
 | `slides/ZOH_slides.pdf` | Présentation de 5 minutes (10 slides) |
 | `dashboard/ZOH_dashboard.pdf` | Captures des 6 onglets du dashboard en fonctionnement |
-| `dashboard/ZOH_dashboard.html` | Copie statique interactive du dashboard (ouvrable sans Python) |
+| `dashboard/ZOH_dashboard.html` | Copie statique du dashboard, ouvrable sans Python ni internet (cartes en image) |
 | `slides/ORAL.md` | Texte de la présentation, procédure de démo, questions-réponses probables |
 | `results/figures/*.png` | Figures pour les slides |
 
