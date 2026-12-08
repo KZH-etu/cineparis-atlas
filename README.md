@@ -12,8 +12,9 @@ présentés dans un tableau de bord interactif.
 | Membre | Rôle |
 |---|---|
 | Jason ZOH (chef d'équipe) | Exploration et nettoyage (T1), intégration du notebook, dashboard |
-| Yohan ALLOUCHE | Groupement (Q1), Apriori (Q2), analyse temporelle (Q3) |
-| Arthur DESERBEAU | Prévision Prophet (Q3), DBSCAN (Q4), bonus monuments |
+| Yohan ALLOUCHE | Groupement (Q1), Apriori (Q2) |
+| Arthur DESERBEAU | Analyse temporelle et prévision Prophet (Q3) |
+| Anne-Marie FAYE | DBSCAN (Q4), bonus monuments |
 
 ## Dataset
 
