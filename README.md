@@ -11,9 +11,9 @@ présentés dans un tableau de bord interactif.
 
 | Membre | Rôle |
 |---|---|
-| Jason ZOH | à compléter |
-| Yohan ALLOUCHE | à compléter |
-| *3e membre* | à compléter |
+| Jason ZOH (chef d'équipe) | Exploration et nettoyage (T1), intégration du notebook, dashboard |
+| Yohan ALLOUCHE | Groupement (Q1), Apriori (Q2), analyse temporelle (Q3) |
+| Arthur DESERBEAU | Prévision Prophet (Q3), DBSCAN (Q4), bonus monuments |
 
 ## Dataset
 
@@ -41,10 +41,10 @@ cineparis-atlas/
 │   ├── raw/          # données brutes (Open Data Paris)
 │   ├── processed/    # données nettoyées (générées par le notebook)
 │   └── external/     # monuments historiques (Mérimée) + limites des arrondissements
-├── notebooks/        # notebook final (NomLeader_notebook.ipynb) + brouillons
+├── notebooks/        # notebook final (ZOH_notebook.ipynb)
 ├── dashboard/        # preuves du dashboard : export HTML + PDF des onglets
 ├── results/figures/  # graphiques exportés
-├── slides/           # présentation PDF
+├── slides/           # présentation (ZOH_slides.pdf + source HTML) et préparation de l'oral
 ├── PLAN.md           # planning et suivi du projet
 └── requirements.txt
 ```
@@ -55,7 +55,7 @@ cineparis-atlas/
 python -m venv .venv
 .venv\Scripts\activate            # Windows (macOS/Linux : source .venv/bin/activate)
 pip install -r requirements.txt
-jupyter notebook notebooks/        # ouvrir le notebook final puis « Restart & Run All »
+jupyter notebook notebooks/ZOH_notebook.ipynb   # puis « Restart & Run All »
 ```
 
 Le notebook définit toutes les fonctions puis les appelle depuis le bloc `if __name__ == "__main__":`,
@@ -79,9 +79,11 @@ Astuce démo : `http://127.0.0.1:8050/#q4` ouvre directement un onglet (`overvie
 
 | Fichier | Contenu |
 |---|---|
-| `notebooks/CineParisAtlas_notebook.ipynb` | Notebook complet (à renommer `NomLeader_notebook.ipynb`) |
-| `dashboard/CineParisAtlas_dashboard.pdf` | Captures des 6 onglets du dashboard en fonctionnement |
-| `dashboard/CineParisAtlas_dashboard.html` | Copie statique interactive du dashboard (ouvrable sans Python) |
+| `notebooks/ZOH_notebook.ipynb` | Notebook complet, exécuté (fonctions + bloc `main` qui lance le dashboard) |
+| `slides/ZOH_slides.pdf` | Présentation de 5 minutes (10 slides) |
+| `dashboard/ZOH_dashboard.pdf` | Captures des 6 onglets du dashboard en fonctionnement |
+| `dashboard/ZOH_dashboard.html` | Copie statique interactive du dashboard (ouvrable sans Python) |
+| `slides/ORAL.md` | Texte de la présentation, procédure de démo, questions-réponses probables |
 | `results/figures/*.png` | Figures pour les slides |
 
 ## Suivi

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CinéParis Atlas - slides</title>
+<!-- Source of ZOH_slides.pdf (10 slides, 5-minute talk): open in Chrome, print to PDF, 1280x720, no margins, background graphics on. -->
+<style>
+  :root {
+    --ink: #1d1d1f; --accent: #c0392b; --muted: #6e6e73; --card: #f5f5f7; --line: #e3e3e8;
+  }
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink);
+               font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden;
+           page-break-after: always; padding: 44px 56px 40px; display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; }
+  .kicker { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: 40px; line-height: 1.12; margin: 6px 0 22px; font-weight: 700; letter-spacing: -.01em; }
+  h1 .q { color: var(--muted); font-weight: 600; }
+  .footer { position: absolute; left: 56px; right: 56px; bottom: 16px; display: flex; justify-content: space-between;
+            font-size: 12px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: 1fr 340px; gap: 28px; flex: 1; min-height: 0; }
+  .fig { min-height: 0; display: flex; align-items: flex-start; }
+  .fig img { width: 100%; height: auto; max-height: 540px; object-fit: contain; object-position: top left;
+             border: 1px solid var(--line); border-radius: 10px; }
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .big { background: var(--card); border-radius: 12px; padding: 14px 18px; }
+  .big b { display: block; font-size: 34px; line-height: 1.1; color: var(--accent); font-weight: 700; }
+  .big span { font-size: 15px; color: var(--muted); }
+  ul { margin: 0; padding-left: 20px; font-size: 18px; line-height: 1.45; }
+  li { margin-bottom: 6px; }
+  li b { color: var(--ink); }
+  .method { font-size: 15px; color: var(--muted); border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; line-height: 1.45; }
+  .method b { color: var(--ink); }
+
+  /* Title slide */
+  .title { background: var(--ink); color: #fff; justify-content: center; padding: 64px 80px; }
+  .title .kicker { color: #ff7a6b; }
+  .title h1 { font-size: 72px; margin: 10px 0 8px; }
+  .title .sub { font-size: 30px; color: #d2d2d7; margin-bottom: 48px; }
+  .title .meta { font-size: 19px; line-height: 1.7; color: #f5f5f7; }
+  .title .meta span { color: #a1a1a6; display: inline-block; width: 130px; }
+  .title .footer { color: #a1a1a6; }
+
+  /* Dataset / KDD slide */
+  .kdd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .step { background: var(--card); border-radius: 12px; padding: 14px 16px; position: relative; }
+  .step .n { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; }
+  .step .t { font-size: 20px; font-weight: 700; margin: 2px 0 6px; }
+  .step .d { font-size: 15px; color: var(--muted); line-height: 1.4; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; flex: 1; min-height: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; }
+  td, th { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+  th { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; border-bottom: none; }
+
+  /* Conclusion */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { background: var(--card); border-radius: 12px; padding: 24px 26px; }
+  .card h3 { margin: 0 0 10px; font-size: 23px; }
+  .card p { margin: 0; font-size: 19px; line-height: 1.45; color: #3a3a3c; }
+  .card h3 small { color: var(--accent); font-weight: 700; margin-right: 6px; }
+  .limits { margin-top: 28px; font-size: 17px; color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide title">
+  <div class="kicker">Programming for Data Science · Final project</div>
+  <h1>CinéParis Atlas</h1>
+  <div class="sub">Where, when and how is Paris filmed?</div>
+  <div class="meta">
+    <div><span>Team</span>Jason ZOH (team head) · Yohan ALLOUCHE · Arthur DESERBEAU</div>
+    <div><span>Dataset</span>Lieux de tournage à Paris (Open Data Paris, 2016–2025)</div>
+    <div><span>Code</span>github.com/KZH-etu/cineparis-atlas</div>
+  </div>
+  <div class="footer"><span>ESILV A4 · H. Alatrista-Salas</span><span>1 / 10</span></div>
+</section>
+
+<!-- 2. Dataset & KDD -->
+<section class="slide">
+  <div class="kicker">Dataset &amp; KDD process</div>
+  <h1>Every street permit granted to a film crew in Paris</h1>
+  <div class="kdd">
+    <div class="step"><div class="n">1 · Selection</div><div class="t">15,852 locations</div><div class="d">Open Data Paris, one row per location granted to a film, series, TV movie or web series</div></div>
+    <div class="step"><div class="n">2 · Pre-processing</div><div class="t">15,059 kept</div><div class="d">Duplicates, inverted dates and points outside Paris removed</div></div>
+    <div class="step"><div class="n">3 · Transformation</div><div class="t">lat / lon, duration</div><div class="d">GPS from <i>geo_point_2d</i>, duration in days, year, month, names without accents</div></div>
+    <div class="step"><div class="n">4 · Mining</div><div class="t">Q1–Q4 + bonus</div><div class="d">Grouping, Apriori, Prophet, DBSCAN, Mérimée monuments, Dash dashboard</div></div>
+  </div>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th>Cleaning step</th><th class="num">Rows removed</th></tr>
+        <tr><td>Exact duplicates (same production, address, dates)</td><td class="num">762</td></tr>
+        <tr><td>Missing or inverted dates</td><td class="num">8</td></tr>
+        <tr><td>Outside Paris / no arrondissement</td><td class="num">23</td></tr>
+        <tr class="total"><td>Clean dataset</td><td class="num">15,059</td></tr>
+      </table>
+    </div>
+    <div>
+      <table>
+        <tr><th>Dimension</th><th>Variables</th></tr>
+        <tr><td><b>Temporal</b></td><td>start date, end date, duration</td></tr>
+        <tr><td><b>Spatial</b></td><td>GPS point, arrondissement</td></tr>
+        <tr><td><b>Analytical</b></td><td>type, title, director, producer</td></tr>
+        <tr><td><b>External</b></td><td>1,894 historic monuments (Mérimée)</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>CinéParis Atlas</span><span>2 / 10</span></div>
+</section>
+
+<!-- 3. Q1 -->
+<section class="slide">
+  <div class="kicker">Q1 · Grouping (pandas groupby)</div>
+  <h1>The 16th is the most filmed arrondissement</h1>
+  <div class="grid">
+    <div class="fig"><img src="../results/figures/q1_map.png" alt="Filming locations per arrondissement"></div>
+    <div class="side">
+      <div class="big"><b>1,352</b><span>locations in the 16th (9 % of Paris), then the 18th and the 8th</span></div>
+      <div class="big"><b>1 day</b><span>median occupation of a location, for every type of production</span></div>
+      <ul>
+        <li><b>Series effect:</b> Darren Star (<i>Emily in Paris</i>) has 140 locations for one production</li>
+        <li><b>Producers:</b> Gaumont Production Télévision has the most locations (262)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>CinéParis Atlas</span><span>3 / 10</span></div>
+</section>
+
+<!-- 4. Q2 -->
+<section class="slide">
+  <div class="kicker">Q2 · Frequent pattern mining (Apriori)</div>
+  <h1>Which arrondissements are filmed together?</h1>
+  <div class="grid">
+    <div class="fig"><img src="../results/figures/q2_rules.png" alt="Top association rules"></div>
+    <div class="side">
+      <div class="method"><b>Transaction</b> = one production, <b>items</b> = the arrondissements it films in.<br>
+        2,084 productions · support ≥ 3 % · confidence ≥ 40 % · lift ≥ 1.5</div>
+      <div class="big"><b>62 rules</b><span>most frequent pair: {8th, 16th} in 12 % of productions</span></div>
+      <ul>
+        <li><b>“Postcard” triangle</b> 8th–16th–7th: 15th + 8th ⇒ 16th, confidence 76 %</li>
+        <li><b>Opéra–Pigalle–Montmartre:</b> 18th + 8th ⇒ 9th, lift 3.3 (3× more than chance)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>CinéParis Atlas</span><span>4 / 10</span></div>
+</section>
+
+<!-- 5. Q3 series -->
+<section class="slide">
+  <div class="kicker">Q3 · Temporal analysis</div>
+  <h1>A seasonal activity, hit by two shocks</h1>
+  <div class="grid">
+    <div class="fig"><img src="../results/figures/q3_series.png" alt="Monthly filming locations"></div>
+    <div class="side">
+      <div class="big"><b>October</b><span>busiest month (~180 locations); January is the quietest (~70)</span></div>
+      <div class="big"><b>0</b><span>locations in April 2020 (first lockdown)</span></div>
+      <div class="big"><b>21 → 6</b><span>locations in July → August 2024 (Olympic Games)</span></div>
+      <ul><li><b>Trend:</b> from ~2,600 locations in 2016 to ~1,000–1,400 per year since 2022</li></ul>
+    </div>
+  </div>
+  <div class="footer"><span>CinéParis Atlas</span><span>5 / 10</span></div>
+</section>
+
+<!-- 6. Q3 forecast -->
+<section class="slide">
+  <div class="kicker">Q3 · Forecasting (Prophet)</div>
+  <h1>Forecast for 2026: about 910 locations</h1>
+  <div class="grid">
+    <div class="fig"><img src="../results/figures/q3_forecast.png" alt="Prophet forecast"></div>
+    <div class="side">
+      <div class="method"><b>Validation:</b> train on 2016–2024, test on 2025.<br>
+        Multiplicative seasonality + two event regressors (lockdown, Olympics).</div>
+      <table>
+        <tr><th>Model (2025)</th><th class="num">MAE</th></tr>
+        <tr><td>Seasonal naive (copy of 2024)</td><td class="num">50.0</td></tr>
+        <tr><td>Prophet</td><td class="num">26.6</td></tr>
+        <tr class="total"><td>Prophet + events</td><td class="num">20.4</td></tr>
+      </table>
+      <ul><li><b>2.5× smaller error</b> than the baseline; 2026 ≈ 910 locations vs 1,068 in 2025, peaks in March and October</li></ul>
+    </div>
+  </div>
+  <div class="footer"><span>CinéParis Atlas</span><span>6 / 10</span></div>
+</section>
+
+<!-- 7. Q4 -->
+<section class="slide">
+  <div class="kicker">Q4 · Spatial clustering (DBSCAN, haversine)</div>
+  <h1>32 filming hotspots, led by Sacré-Cœur</h1>
+  <div class="grid">
+    <div class="fig"><img src="../results/figures/q4_hotspots.png" alt="DBSCAN hotspots"></div>
+    <div class="side">
+      <div class="method"><b>ε = 100 m, minPts = 40</b>, chosen with the k-distance graph and a grid of parameters.
+        Distance on the sphere: ε = 100 / 6,371,000 rad.</div>
+      <div class="big"><b>32 hotspots</b><span>20 % of locations; the other 80 % are one-off shoots</span></div>
+      <ul>
+        <li><b>#1 Sacré-Cœur</b> (433 locations), then Pont Louis-Philippe, Carrousel, place Dauphine</li>
+        <li><b>#5 place de l’Estrapade</b>: the square of <i>Emily in Paris</i></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>CinéParis Atlas</span><span>7 / 10</span></div>
+</section>
+
+<!-- 8. Bonus -->
+<section class="slide">
+  <div class="kicker">Bonus · External dataset (Mérimée historic monuments)</div>
+  <h1>Filming hotspots sit next to monuments</h1>
+  <div class="grid">
+    <div class="fig"><img src="../results/figures/bonus_distance.png" alt="Distance to the nearest monument"></div>
+    <div class="side">
+      <div class="method"><b>1,894 monuments</b> in Paris. Nearest monument and count within 200 m with a BallTree (haversine).</div>
+      <div class="big"><b>70 m vs 120 m</b><span>median distance to a monument: hotspot vs isolated shoot</span></div>
+      <div class="big"><b>30 / 32</b><span>hotspots have a monument less than 200 m from their centre</span></div>
+      <ul><li><b>But no link by arrondissement</b> (Spearman 0.03): most shoots use ordinary streets and flats</li></ul>
+    </div>
+  </div>
+  <div class="footer"><span>CinéParis Atlas</span><span>8 / 10</span></div>
+</section>
+
+<!-- 9. Dashboard -->
+<section class="slide">
+  <div class="kicker">Visualization prototype · Dash</div>
+  <h1>An interactive dashboard to explore the results</h1>
+  <div class="grid">
+    <div class="fig"><img src="img/dashboard_q4.png" alt="Dashboard, Q4 tab"></div>
+    <div class="side">
+      <ul>
+        <li><b>Header:</b> project, dataset and team</li>
+        <li><b>6 key figures</b> and <b>6 tabs</b>: overview, Q1, Q2, Q3, Q4, bonus</li>
+        <li><b>Live recomputation:</b>
+          <br>Q1 filters by type and years
+          <br>Q2 re-runs Apriori (support, confidence)
+          <br>Q4 re-runs DBSCAN (ε, minPts)</li>
+        <li>Launched from the <b>main</b> block of the notebook: <b>127.0.0.1:8050</b></li>
+      </ul>
+      <div class="method">Evidence: ZOH_dashboard.html (static copy) and ZOH_dashboard.pdf (screenshots).</div>
+    </div>
+  </div>
+  <div class="footer"><span>CinéParis Atlas</span><span>9 / 10</span></div>
+</section>
+
+<!-- 10. Conclusion -->
+<section class="slide">
+  <div class="kicker">Conclusion</div>
+  <h1>Paris is filmed in two ways</h1>
+  <div class="cards">
+    <div class="card"><h3><small>WHERE</small>A few “postcard” sets…</h3><p>32 hotspots near monuments (Sacré-Cœur, Seine islands, Louvre) take 20 % of locations; the 8th–16th–7th triangle is filmed together.</p></div>
+    <div class="card"><h3><small>WHERE</small>…and a long tail of ordinary places</h3><p>80 % of locations are one-off shoots spread across the city; the 16th leads by its size, not by one spot.</p></div>
+    <div class="card"><h3><small>WHEN</small>Seasonal and fragile</h3><p>Peak in October, stopped by the 2020 lockdown and the 2024 Olympics; ~910 locations expected in 2026.</p></div>
+    <div class="card"><h3><small>DECISION</small>Use for the Mission Cinéma</h3><p>Plan permits and staff month by month, coordinate arrondissements filmed together, set rotation rules on hotspots.</p></div>
+  </div>
+  <div class="limits"><b>Limits:</b> the dataset counts permits, not filming days or budgets · hotspots and monuments are both central, so proximity is not causality · forecast interval is wide.</div>
+  <div class="footer"><span>Thank you — demo of the notebook and questions</span><span>10 / 10</span></div>
+</section>
+
+</body>
+</html>

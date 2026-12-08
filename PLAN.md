@@ -34,12 +34,12 @@
 | Bonus | +1 | Croisement avec un dataset externe | — |
 
 ### Pénalités à éviter (checklist finale)
-- [ ] (-2) Code organisé en **fonctions** + repo GitHub avec **README informatif**
-- [ ] (-2) **Chaque** fonction a son en-tête `# Function / # Input / # Output` + lignes clés commentées
-- [ ] (-2) Preuve que le **dashboard fonctionne** (HTML ou PDF exporté)
-- [ ] (-2) **Chaque indicateur** expliqué en markdown (calcul, signification, interprétation)
+- [x] (-2) Code organisé en **fonctions** + repo GitHub avec **README informatif**
+- [x] (-2) **Chaque** fonction a son en-tête `# Function / # Input / # Output` + lignes clés commentées
+- [x] (-2) Preuve que le **dashboard fonctionne** (HTML ou PDF exporté)
+- [x] (-2) **Chaque indicateur** expliqué en markdown (calcul, signification, interprétation)
 - [ ] (-8) **Tous les membres présents** et capables de faire la démo
-- [ ] Toute suppression de colonne / ligne justifiée (commentaire ou markdown)
+- [x] Toute suppression de colonne / ligne justifiée (commentaire ou markdown)
 
 ---
 
@@ -53,26 +53,26 @@ les fonctions dans le notebook final le jour 2 au matin (fusionner des `.ipynb` 
 
 | # | Tâche | Durée | Responsable | Statut |
 |---|---|---|---|---|
-| [#1](../../issues/1) | Envoyer le dataset au prof pour **validation** (plan B : DansMaRue Paris) | 15 min | Leader | ☐ |
-| [#2](../../issues/2) | Environnement (`requirements.txt`), squelette du notebook (en-tête équipe, imports, `main`) | 45 min | Intégrateur | ☐ |
-| [#3](../../issues/3) | **T1** : chargement, `info/dtypes/shape/NaN/ranges`, nettoyage, markdown descriptif | 1 h 30 | Membre A | ☐ |
-| [#4](../../issues/4) | **Q1** : requêtes de groupement + graphiques | 1 h | Membre B | ☐ |
-| [#5](../../issues/5) | **Q2** : Apriori (mlxtend) sur paniers d'arrondissements + règles + visu | 2 h | Membre C | ☐ |
-| [#6](../../issues/6) | **Q3** : série mensuelle, tendance/saisonnalité, Prophet + visu | 2 h | Membre D | ☐ |
-| [#7](../../issues/7) | **Q4** : DBSCAN haversine, choix ε/minPts, carte des clusters | 2 h | Membre E | ☐ |
-| — | **Fin de journée** : chaque requête produit au moins 1 figure, push sur GitHub | — | Tous | ☐ |
+| [#1](../../issues/1) | Envoyer le dataset au prof pour **validation** (plan B : DansMaRue Paris) | 15 min | Leader | ☑ |
+| [#2](../../issues/2) | Environnement (`requirements.txt`), squelette du notebook (en-tête équipe, imports, `main`) | 45 min | Intégrateur | ☑ |
+| [#3](../../issues/3) | **T1** : chargement, `info/dtypes/shape/NaN/ranges`, nettoyage, markdown descriptif | 1 h 30 | Membre A | ☑ |
+| [#4](../../issues/4) | **Q1** : requêtes de groupement + graphiques | 1 h | Membre B | ☑ |
+| [#5](../../issues/5) | **Q2** : Apriori (mlxtend) sur paniers d'arrondissements + règles + visu | 2 h | Membre C | ☑ |
+| [#6](../../issues/6) | **Q3** : série mensuelle, tendance/saisonnalité, Prophet + visu | 2 h | Membre D | ☑ |
+| [#7](../../issues/7) | **Q4** : DBSCAN haversine, choix ε/minPts, carte des clusters | 2 h | Membre E | ☑ |
+| — | **Fin de journée** : chaque requête produit au moins 1 figure, push sur GitHub | — | Tous | ☑ |
 
 ### Jour 2 — mardi 8 déc. : dashboard, livrables & oral
 
 | # | Tâche | Durée | Responsable | Statut |
 |---|---|---|---|---|
-| [#8](../../issues/8) | **Bonus** : dataset externe (monuments ↔ clusters DBSCAN) | 1 h 30 | Membre E | ☐ |
-| [#9](../../issues/9) | **Dashboard Dash** (membres + dataset + 4 onglets) + export HTML/PDF | 2 h | Membre B | ☐ |
-| [#10](../../issues/10) | Intégration : toutes les fonctions dans le notebook final, appelées depuis `main`, *Restart & Run All* OK | 1 h 30 | Intégrateur | ☐ |
-| [#11](../../issues/11) | Checklist anti-pénalités (en-têtes de fonctions, markdowns indicateurs, README) | 45 min | Membre A | ☐ |
-| [#12](../../issues/12) | **Slides PDF** (5 min) : contexte, dataset, 4 requêtes, dashboard, conclusion | 2 h | Membre F / Leader | ☐ |
+| [#8](../../issues/8) | **Bonus** : dataset externe (monuments ↔ clusters DBSCAN) | 1 h 30 | Membre E | ☑ |
+| [#9](../../issues/9) | **Dashboard Dash** (membres + dataset + 4 onglets) + export HTML/PDF | 2 h | Membre B | ☑ |
+| [#10](../../issues/10) | Intégration : toutes les fonctions dans le notebook final, appelées depuis `main`, *Restart & Run All* OK | 1 h 30 | Intégrateur | ☑ |
+| [#11](../../issues/11) | Checklist anti-pénalités (en-têtes de fonctions, markdowns indicateurs, README) | 45 min | Membre A | ☑ |
+| [#12](../../issues/12) | **Slides PDF** (5 min) : contexte, dataset, 4 requêtes, dashboard, conclusion | 2 h | Membre F / Leader | ☑ |
 | [#13](../../issues/13) | **Répétition** : chaque membre fait la démo une fois + préparation Q&A | 1 h | Tous | ☐ |
-| [#14](../../issues/14) | Dépôt DVLC : `NomLeader_notebook.ipynb`, `NomLeader_slides.pdf`, `NomLeader_dashboard.pdf/html` | 15 min | Leader | ☐ |
+| [#14](../../issues/14) | Dépôt DVLC : `ZOH_notebook.ipynb`, `ZOH_slides.pdf`, `ZOH_dashboard.pdf/html` | 15 min | Leader | ☐ |
 
 > Avec 3 membres : A = T1 + Q1 + checklist, C = Q2 + Q3, E = Q4 + bonus ; dashboard et slides se répartissent le jour 2.
 
@@ -115,4 +115,5 @@ les fonctions dans le notebook final le jour 2 au matin (fusionner des `.ipynb` 
 | 07/12 | #2 environnement OK (Prophet 1.5 s'installe sous Python 3.13, pas besoin de fallback) ; #3 exploration + nettoyage : 15 852 → 15 059 lignes (762 doublons, 8 dates inversées, 23 hors Paris), `data/processed/tournages_clean.csv` partagé | `coord_x/coord_y` mélangent WGS84 et Lambert-93 → on utilise `geo_point_2d`. Notebook en anglais (cours en anglais). Nom provisoire `CineParisAtlas_notebook.ipynb` en attendant le choix du leader |
 | 07/12 | #4–#7 : Q1 groupement (16e = max, 1 352 lieux ; choroplèthe), Q2 Apriori (2 084 productions, 62 règles, triangle 8e–16e–7e), Q3 Prophet + événements Covid/JO (MAE 20,4 vs 50 pour le naïf saisonnier ; ~910 lieux prévus en 2026), Q4 DBSCAN ε=100 m / minPts=40 (32 hotspots, Sacré-Cœur n°1) ; figures PNG dans `results/figures/` | Normalisation des accents ajoutée (doublons de producteurs). Bug Prophet si `PYTHONUTF8=1` (cmdstanpy + console FR) : ne pas activer le mode UTF-8 |
 | 07/12 | #8 bonus Mérimée (1 889 monuments ; hotspots à 70 m vs 120 m d'un monument ; Spearman 0,03 par arrondissement) ; #9 dashboard Dash 6 onglets, Q1/Q2/Q4 recalculés en direct, export HTML + PDF des captures | Dashboard testé : callbacks < 0,5 s. Reste : 3e membre, choix du leader (renommage des livrables), slides, répétition, dépôt DVLC |
+| 08/12 | Équipe : Jason ZOH (chef), Yohan ALLOUCHE, Arthur DESERBEAU. Livrables renommés `ZOH_*` ; #11 checklist : 49 fonctions avec en-tête (5 callbacks/helpers complétés), notebook ré-exécuté sans erreur ; #12 slides `ZOH_slides.pdf` (10 slides, 5 min) + `slides/ORAL.md` (texte, démo, Q&A) ; dashboard PDF régénéré avec les noms | Un 4e membre est possible : l'ajouter dans `TEAM`, l'en-tête du notebook, le README et la slide 1. Reste : répétition (#13), dépôt DVLC (#14) |
 | | | |
