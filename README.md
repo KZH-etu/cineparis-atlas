@@ -13,7 +13,7 @@ présentés dans un tableau de bord interactif.
 |---|---|
 | Jason ZOH (chef d'équipe) | Exploration et nettoyage (T1), intégration du notebook |
 | Yohan ALLOUCHE | Groupement (Q1), Apriori (Q2) |
-| Arthur DESERBEAU | Analyse temporelle et prévision Prophet (Q3) |
+| Arthur DISERBEAU | Analyse temporelle et prévision Prophet (Q3) |
 | Anne-Marie FAYE | DBSCAN (Q4), bonus monuments |
 | Lucas GREZES | Dashboard Dash, slides |
 
