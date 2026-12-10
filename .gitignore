@@ -11,3 +11,7 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Préparation de l'oral (locale, non versionnée)
+slides/ORAL.md
+slides/prompteur.html

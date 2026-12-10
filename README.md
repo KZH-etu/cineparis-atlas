@@ -88,8 +88,6 @@ Astuce démo : `http://127.0.0.1:8050/#q4` ouvre directement un onglet (`overvie
 | `slides/ZOH_slides.pdf` | Présentation de 5 minutes (10 slides) |
 | `dashboard/ZOH_dashboard.pdf` | Captures des 6 onglets du dashboard en fonctionnement |
 | `dashboard/ZOH_dashboard.html` | Copie statique du dashboard, ouvrable sans Python ni internet (cartes en image) |
-| `slides/ORAL.md` | Texte de la présentation, procédure de démo, questions-réponses probables |
-| `slides/prompteur.html` | Prompteur pour le présentateur : texte à dire par slide, chronomètre calé sur 5 min, version courte |
 | `results/figures/*.png` | Figures pour les slides |
 
 ## Suivi
