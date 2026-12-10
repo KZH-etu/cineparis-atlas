@@ -40,7 +40,8 @@
   .title h1 { font-size: 72px; margin: 10px 0 8px; }
   .title .sub { font-size: 30px; color: #d2d2d7; margin-bottom: 48px; }
   .title .meta { font-size: 19px; line-height: 1.7; color: #f5f5f7; }
-  .title .meta span { color: #a1a1a6; display: inline-block; width: 130px; }
+  .title .meta div { display: grid; grid-template-columns: 130px 1fr; }
+  .title .meta span { color: #a1a1a6; }
   .title .footer { color: #a1a1a6; }
 
   /* Dataset / KDD slide */
@@ -73,7 +74,7 @@
   <h1>CinéParis Atlas</h1>
   <div class="sub">Where, when and how is Paris filmed?</div>
   <div class="meta">
-    <div><span>Team</span>Jason ZOH (team head) · Yohan ALLOUCHE · Arthur DISERBEAU · Anne-Marie FAYE · Lucas GREZES</div>
+    <div><span>Team</span>Jason&nbsp;ZOH (team head) · Yohan&nbsp;ALLOUCHE · Arthur&nbsp;DISERBEAU · Anne-Marie&nbsp;FAYE · Lucas&nbsp;GREZES · Emma&nbsp;TROTIGNON</div>
     <div><span>Dataset</span>Lieux de tournage à Paris (Open Data Paris, 2016–2025)</div>
     <div><span>Code</span>github.com/KZH-etu/cineparis-atlas</div>
   </div>
@@ -227,7 +228,7 @@
   <div class="kicker">Visualization prototype · Dash</div>
   <h1>An interactive dashboard to explore the results</h1>
   <div class="grid">
-    <div class="fig"><img src="img/dashboard_q4.png" alt="Dashboard, Q4 tab"></div>
+    <div class="fig"><img src="img/dashboard_q4.png" alt="Dashboard, Q4 tab" style="width: auto; max-width: 100%"></div>
     <div class="side">
       <ul>
         <li><b>Header:</b> project, dataset and team</li>

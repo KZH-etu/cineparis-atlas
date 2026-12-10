@@ -7,11 +7,12 @@
 ## 1. Déroulé des 5 minutes (`ZOH_slides.pdf`)
 
 Les slides sont en anglais, comme le notebook et le cours. Le texte ci-dessous est une base à dire avec vos mots, pas à
-lire. Répartition proposée, environ 1 minute chacun (à adapter) :
+lire. Répartition proposée, environ 1 minute par personne (30 s pour Anne-Marie et Emma) (à adapter) :
 - **Jason** (slides 1, 2) : introduction et données.
 - **Yohan** (slides 3, 4) : Q1 et Q2.
 - **Arthur** (slides 5, 6) : série temporelle et prévision.
-- **Anne-Marie** (slides 7, 8) : Q4 et bonus.
+- **Anne-Marie** (slide 7) : Q4.
+- **Emma** (slide 8) : bonus monuments.
 - **Lucas** (slides 9, 10) : dashboard et conclusion.
 
 | # | Slide | Durée | Ce qu'il faut dire |
